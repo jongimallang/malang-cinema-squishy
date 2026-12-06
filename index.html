@@ -379,6 +379,8 @@
 
   /* --- 선택 조각 조절 바 --- */
   .it.sel{z-index:5}
+  /* 고른 인형에게 입힌 옷은 인형(z-index 5)보다 위에 그린다 */
+  .it.above{z-index:6}
   .it.sel::after{content:"";position:absolute;inset:-7px;border:2px dashed rgba(255,92,138,.9);
     border-radius:16px;pointer-events:none;animation:selPulse 1.5s ease-in-out infinite}
   @keyframes selPulse{0%,100%{opacity:.45}50%{opacity:1}}
@@ -791,41 +793,41 @@ const rnd = function(a,b){ return a + Math.random()*(b-a); };
       s0 = 놀이판(1000 단위) 기본 가로, ar = 가로/세로
       kind: human · pet · cloth · prop
    ========================================================= */
-const PIECES = {"p-yuna":{"n":"유나 언니","ar":0.316,"s0":250.0,"cat":"doll","kind":"human","sub":"영화관 매니저"},
-"p-sora":{"n":"소라","ar":0.3302,"s0":243,"cat":"doll","kind":"human","sub":"팝콘을 제일 좋아해"},
-"p-haneul":{"n":"하늘","ar":0.338,"s0":233.9,"cat":"doll","kind":"human","sub":"영화 보는 걸 좋아해"},
-"p-chaeri":{"n":"채리","ar":0.3633,"s0":237.9,"cat":"doll","kind":"human","sub":"티켓 모으는 걸 좋아해"},
-"p-puppy":{"n":"강아지 콩이","ar":0.783,"s0":282.5,"cat":"pet","kind":"pet","sub":"매점 마스코트"},
-"p-kitty":{"n":"고양이 밤비","ar":0.6816,"s0":258.3,"cat":"pet","kind":"pet","sub":"입장 도우미"},
-"c-manager":{"n":"매니저 유니폼","ar":0.5047,"s0":150,"cat":"dress","kind":"cloth","slot":"body"},
-"c-popcorn":{"n":"팝콘 점원 유니폼","ar":0.7307,"s0":150,"cat":"dress","kind":"cloth","slot":"body"},
-"c-redcarpet":{"n":"레드카펫 드레스","ar":0.7085,"s0":150,"cat":"dress","kind":"cloth","slot":"body"},
-"c-starry":{"n":"밤하늘 원피스","ar":0.8516,"s0":150,"cat":"dress","kind":"cloth","slot":"body"},
-"c-sora-dress":{"n":"소라 원피스","ar":0.8187,"s0":150,"cat":"dress","kind":"cloth","slot":"body"},
-"c-haneul-dress":{"n":"하늘 원피스","ar":0.7085,"s0":150,"cat":"dress","kind":"cloth","slot":"body"},
-"c-chaeri-dress":{"n":"채리 원피스","ar":0.8895,"s0":150,"cat":"dress","kind":"cloth","slot":"body"},
-"c-manager-cap":{"n":"매니저 모자","ar":1.5351,"s0":150,"cat":"head","kind":"cloth","slot":"head","topP":0.008},
-"c-star-pin":{"n":"별 머리핀","ar":2.5455,"s0":150,"cat":"head","kind":"cloth","slot":"head","topP":0.018},
-"c-ribbon-band":{"n":"리본 머리띠","ar":1.1024,"s0":150,"cat":"head","kind":"cloth","slot":"head","topP":0.004},
-"c-tiara":{"n":"반짝 티아라","ar":1.5419,"s0":150,"cat":"head","kind":"cloth","slot":"head","topP":0.002},
-"c-red-shoes":{"n":"코랄 메리제인","ar":0.9929,"s0":150,"cat":"shoes","kind":"cloth","slot":"feet"},
-"c-cream-shoes":{"n":"화이트 발레화","ar":0.8827,"s0":150,"cat":"shoes","kind":"cloth","slot":"feet"},
-"c-gold-shoes":{"n":"라벤더 구두","ar":0.9115,"s0":150,"cat":"shoes","kind":"cloth","slot":"feet"},
-"x-popcorn-caramel":{"n":"카라멜 팝콘","ar":0.8149,"s0":224.9,"cat":"food","kind":"prop"},
-"x-popcorn-butter":{"n":"버터 팝콘","ar":0.9887,"s0":272.7,"cat":"food","kind":"prop"},
-"x-cola":{"n":"콜라","ar":0.57,"s0":157.3,"cat":"food","kind":"prop"},
-"x-ade":{"n":"딸기 에이드","ar":0.6381,"s0":176.1,"cat":"food","kind":"prop"},
-"x-nacho":{"n":"치즈 나초","ar":1.354,"s0":331.4,"cat":"food","kind":"prop"},
-"x-hotdog":{"n":"핫도그","ar":1.8277,"s0":329.6,"cat":"food","kind":"prop"},
-"x-churro":{"n":"츄러스","ar":0.7307,"s0":201.6,"cat":"food","kind":"prop"},
-"x-ticket":{"n":"영화 티켓","ar":1.157,"s0":319.5,"cat":"goods","kind":"prop"},
-"x-glasses":{"n":"3D 안경","ar":2.3891,"s0":330.2,"cat":"goods","kind":"prop","slot":"eyes"},
-"x-camera":{"n":"영화 카메라","ar":1.275,"s0":330.6,"cat":"goods","kind":"prop"},
-"x-keyring":{"n":"굿즈 키링","ar":0.6211,"s0":171.4,"cat":"goods","kind":"prop"},
-"x-lightstick":{"n":"응원봉","ar":0.604,"s0":166.6,"cat":"goods","kind":"prop"},
-"x-photocard":{"n":"포토카드","ar":0.8997,"s0":248.4,"cat":"goods","kind":"prop"},
-"s-popcorn":{"n":"말랑 팝콘통","ar":0.9358,"s0":320.3,"cat":"squishy","kind":"prop"},
-"s-drink":{"n":"말랑 음료컵","ar":0.6711,"s0":223.5,"cat":"squishy","kind":"prop"}};
+const PIECES = {"p-yuna":{"n":"유나 언니","ar":0.316,"s0":175.0,"cat":"doll","kind":"human","sub":"영화관 매니저"},
+"p-sora":{"n":"소라","ar":0.3302,"s0":170.1,"cat":"doll","kind":"human","sub":"팝콘을 제일 좋아해"},
+"p-haneul":{"n":"하늘","ar":0.338,"s0":163.7,"cat":"doll","kind":"human","sub":"영화 보는 걸 좋아해"},
+"p-chaeri":{"n":"채리","ar":0.3633,"s0":166.5,"cat":"doll","kind":"human","sub":"티켓 모으는 걸 좋아해"},
+"p-puppy":{"n":"강아지 콩이","ar":0.783,"s0":197.8,"cat":"pet","kind":"pet","sub":"매점 마스코트"},
+"p-kitty":{"n":"고양이 밤비","ar":0.6816,"s0":180.8,"cat":"pet","kind":"pet","sub":"입장 도우미"},
+"c-manager":{"n":"매니저 유니폼","ar":0.5047,"s0":105.0,"cat":"dress","kind":"cloth","slot":"body"},
+"c-popcorn":{"n":"팝콘 점원 유니폼","ar":0.7307,"s0":105.0,"cat":"dress","kind":"cloth","slot":"body"},
+"c-redcarpet":{"n":"레드카펫 드레스","ar":0.7085,"s0":105.0,"cat":"dress","kind":"cloth","slot":"body"},
+"c-starry":{"n":"밤하늘 원피스","ar":0.8516,"s0":105.0,"cat":"dress","kind":"cloth","slot":"body"},
+"c-sora-dress":{"n":"소라 원피스","ar":0.8187,"s0":105.0,"cat":"dress","kind":"cloth","slot":"body"},
+"c-haneul-dress":{"n":"하늘 원피스","ar":0.7085,"s0":105.0,"cat":"dress","kind":"cloth","slot":"body"},
+"c-chaeri-dress":{"n":"채리 원피스","ar":0.8895,"s0":105.0,"cat":"dress","kind":"cloth","slot":"body"},
+"c-manager-cap":{"n":"매니저 모자","ar":1.5351,"s0":105.0,"cat":"head","kind":"cloth","slot":"head","topP":0.008},
+"c-star-pin":{"n":"별 머리핀","ar":2.5455,"s0":105.0,"cat":"head","kind":"cloth","slot":"head","topP":0.018},
+"c-ribbon-band":{"n":"리본 머리띠","ar":1.1024,"s0":105.0,"cat":"head","kind":"cloth","slot":"head","topP":0.004},
+"c-tiara":{"n":"반짝 티아라","ar":1.5419,"s0":105.0,"cat":"head","kind":"cloth","slot":"head","topP":0.002},
+"c-red-shoes":{"n":"코랄 메리제인","ar":0.9929,"s0":105.0,"cat":"shoes","kind":"cloth","slot":"feet"},
+"c-cream-shoes":{"n":"화이트 발레화","ar":0.8827,"s0":105.0,"cat":"shoes","kind":"cloth","slot":"feet"},
+"c-gold-shoes":{"n":"라벤더 구두","ar":0.9115,"s0":105.0,"cat":"shoes","kind":"cloth","slot":"feet"},
+"x-popcorn-caramel":{"n":"카라멜 팝콘","ar":0.8149,"s0":157.4,"cat":"food","kind":"prop"},
+"x-popcorn-butter":{"n":"버터 팝콘","ar":0.9887,"s0":190.9,"cat":"food","kind":"prop"},
+"x-cola":{"n":"콜라","ar":0.57,"s0":110.1,"cat":"food","kind":"prop"},
+"x-ade":{"n":"딸기 에이드","ar":0.6381,"s0":123.3,"cat":"food","kind":"prop"},
+"x-nacho":{"n":"치즈 나초","ar":1.354,"s0":232.0,"cat":"food","kind":"prop"},
+"x-hotdog":{"n":"핫도그","ar":1.8277,"s0":230.7,"cat":"food","kind":"prop"},
+"x-churro":{"n":"츄러스","ar":0.7307,"s0":141.1,"cat":"food","kind":"prop"},
+"x-ticket":{"n":"영화 티켓","ar":1.157,"s0":223.6,"cat":"goods","kind":"prop"},
+"x-glasses":{"n":"3D 안경","ar":2.3891,"s0":231.1,"cat":"goods","kind":"prop","slot":"eyes"},
+"x-camera":{"n":"영화 카메라","ar":1.275,"s0":231.4,"cat":"goods","kind":"prop"},
+"x-keyring":{"n":"굿즈 키링","ar":0.6211,"s0":120.0,"cat":"goods","kind":"prop"},
+"x-lightstick":{"n":"응원봉","ar":0.604,"s0":116.6,"cat":"goods","kind":"prop"},
+"x-photocard":{"n":"포토카드","ar":0.8997,"s0":173.9,"cat":"goods","kind":"prop"},
+"s-popcorn":{"n":"말랑 팝콘통","ar":0.9358,"s0":224.2,"cat":"squishy","kind":"prop"},
+"s-drink":{"n":"말랑 음료컵","ar":0.6711,"s0":156.4,"cat":"squishy","kind":"prop"}};
 
 /* 12P 조각을 인형 위에 얹는 비율 — 도안 PDF의 인쇄 치수 그대로 (인형 키 기준) */
 const FIT = {
@@ -834,7 +836,8 @@ const FIT = {
   headWFrac:0.166,       /* 머리장식 폭 / 인형 키 */
   shoeWFrac:0.132,       /* 구두 한 켤레 폭 / 인형 키 */
   eyeWFrac:0.215,        /* 3D 안경 폭 */
-  eyeYFrac:0.178         /* 눈 높이 */
+  /* 눈 높이 — 인형마다 눈 위치가 달라 각각 맞춘다 (3D 안경 렌즈가 눈을 덮도록) */
+  eyeYFrac:{"p-yuna":0.159,"p-sora":0.184,"p-haneul":0.201,"p-chaeri":0.214}
 };
 
 const BUBBLES = [
@@ -910,6 +913,27 @@ function loadRoomItems(room){
   return items.filter(function(i){ if(seen[i.uid]) return false; seen[i.uid]=1; return true; });
 }
 function saveRoomItems(room,items){ LS.set(gKey(room), JSON.stringify(items)); }
+/* 조각 크기를 0.70배로 줄이기 전에 놓아 둔 조각은 한 번만 같이 줄여 준다 */
+const SIZE_VER = "2";
+function migrateItemSizes(){
+  if(LS.get("mc.sz") === SIZE_VER) return;
+  LS.keys().forEach(function(k){
+    if(k.indexOf("mc.room.") !== 0) return;
+    let list = null;
+    try{ list = JSON.parse(LS.get(k) || "[]"); }catch(e){ return; }
+    if(!Array.isArray(list)) return;
+    list.forEach(function(it){
+      if(!it || !isFinite(+it.w)) return;
+      const oldW = +it.w;
+      it.w = Math.round(oldW * 0.7 * 10) / 10;
+      /* 인형·펫은 발이 놓여 있던 자리에 그대로 서도록 중심을 내린다 */
+      const p = PIECES[it.pid];
+      if(p && p.ar && isFinite(+it.y)) it.y = Math.round((+it.y + oldW*0.15/p.ar) * 10) / 10;
+    });
+    LS.set(k, JSON.stringify(list));
+  });
+  LS.set("mc.sz", SIZE_VER);
+}
 
 const doneSet = new Set();
 function scanDone(){
@@ -1589,7 +1613,7 @@ function boxOf(it){
       }else if(slot === "eyes"){
         w = FIT.eyeWFrac * hb.h * sc;
         h = w / p.ar;
-        cy = hb.cy - hb.h/2 + FIT.eyeYFrac * hb.h;
+        cy = hb.cy - hb.h/2 + (FIT.eyeYFrac[host.pid] || 0.178) * hb.h;
       }else{
         h = w / p.ar;
       }
@@ -1683,7 +1707,9 @@ function renderSel(){
   const it = selItemNow();
   if(!it) S.selUid = null;
   [].slice.call(el.items.children).forEach(function(n){
+    const mine = byUid(n.dataset.uid);
     n.classList.toggle("sel", !!it && n.dataset.uid === it.uid);
+    n.classList.toggle("above", !!(it && mine && mine.at === it.uid));
   });
   if(!it){
     el.selBar.classList.remove("on");
@@ -1959,6 +1985,25 @@ function renderTray(){
   });
 }
 
+function freeSpot(w, h){
+  /* 후보 16곳을 보고, 이미 놓인 조각과 겹치는 넓이가 가장 작은 곳을 고른다 */
+  let best = {x:500, y:700}, bestScore = 1e18;
+  for(let i=0;i<16;i++){
+    const cx = clamp(rnd(110, 890), w/2+20, 1000-w/2-20);
+    const cy = rnd(380, 880);
+    let score = Math.random()*300;
+    S.items.forEach(function(o){
+      const b = boxOf(o);
+      const ox = (b.w+w)/2 - Math.abs(cx-b.cx);
+      const oy = (b.h+h)/2 - Math.abs(cy-b.cy);
+      if(ox > 0 && oy > 0) score += ox*oy;
+    });
+    /* 같은 자리만 피하고, 아래쪽에 놓을수록 조금 더 좋게 */
+    score += Math.max(0, 940 - (cy + h/2)) * 60;
+    if(score < bestScore){ bestScore = score; best = {x:cx, y:cy}; }
+  }
+  return best;
+}
 function addToBoard(pid){
   const p = PIECES[pid];
   pushUndo();
@@ -1968,25 +2013,27 @@ function addToBoard(pid){
   if(p.kind==="cloth"){
     x = rnd(380, 620); y = rnd(520, 660);
   }else if(p.kind==="human"){
-    /* 처음 인형은 놀이판 아래쪽에 세운다 (키가 79% 라 머리가 위로, 발이 아래) */
+    /* 인형은 놀이판 아래쪽에 세운다. 이미 선 인형과 겹치지 않게 빈 자리를 고른다 */
     const h = w/p.ar;
-    x = 500;
-    y = clamp(1000 - h/2 - 28, 150, 900);
-  }else{
-    const h = w/p.ar;
-    let best = null, bestD = -1;
-    for(let i=0;i<9;i++){
-      const cx = 230 + Math.random()*540;
-      const cy = clamp(880 - h/2 - Math.random()*120, 150, 900);
+    const yy = clamp(1000 - h/2 - 28, 150, 900);
+    const slots = [500, 318, 682, 205, 795, 150, 850];
+    let bx = 500, bd = -1;
+    slots.forEach(function(cx){
       let near = 1e9;
       S.items.forEach(function(o){
-        if(PIECES[o.pid].kind==="cloth") return;
-        const d = Math.hypot((o.x||500)-cx, (o.y||500)-cy);
-        if(d<near) near = d;
+        const k = PIECES[o.pid].kind;
+        if(k!=="human" && k!=="pet") return;
+        const d = Math.abs((o.x||500) - cx);
+        if(d < near) near = d;
       });
-      if(near>bestD){ bestD=near; best={x:cx, y:cy}; }
-    }
-    x = best.x; y = best.y;
+      if(near > bd){ bd = near; bx = cx; }
+    });
+    x = bx; y = yy;
+  }else{
+    /* 먹거리·소품·펫은 이미 놓인 조각과 겹치지 않는 빈 자리를 골라 놓는다 */
+    const h = w/p.ar;
+    const spot = freeSpot(w, h);
+    x = spot.x; y = spot.y;
   }
   S.items.push({uid:uid, pid:pid, x:x, y:y, w:w});
   saveBoard();
@@ -2447,6 +2494,7 @@ el.btnExit.addEventListener("click", function(){
    11. 시작
    ========================================================= */
 function boot(){
+  migrateItemSizes();
   scanDone();
   S.items = loadRoomItems(S.roomId);
   renderCats();
