@@ -829,15 +829,23 @@ const PIECES = {"p-yuna":{"n":"유나 언니","ar":0.316,"s0":175.0,"cat":"doll"
 "s-popcorn":{"n":"말랑 팝콘통","ar":0.9358,"s0":224.2,"cat":"squishy","kind":"prop"},
 "s-drink":{"n":"말랑 음료컵","ar":0.6711,"s0":156.4,"cat":"squishy","kind":"prop"}};
 
-/* 12P 조각을 인형 위에 얹는 비율 — 도안 PDF의 인쇄 치수 그대로 (인형 키 기준) */
+/* 원피스·유니폼을 인형 몸에 딱 맞추는 배율 — 인형(키 1 기준) × 옷마다 실측한 값
+   [높이, 윗선 y, 가로 배율]  ·  옷 밑단이 속옷(슬립) 밑단을 덮고,
+   소매·품이 몸통 옆으로 뜨거나 슬립이 비치지 않게 맞춘 좌표 */
 const FIT = {
   bodyFrac:{"p-yuna":0.3879,"p-sora":0.4076,"p-haneul":0.3932,"p-chaeri":0.4217},
-  dressTopFrac:0.3084,   /* 원피스 윗선 = 턱 + 0.012·몸길이 */
+  dressTopFrac:0.2960,   /* 원피스 윗선 기본값 */
+  bodyFit:{
+    "p-yuna":{"c-manager":[0.3957,0.280,1.10],"c-popcorn":[0.3879,0.296,1.00],"c-redcarpet":[0.3957,0.288,1.10],"c-starry":[0.3879,0.296,1.00],"c-sora-dress":[0.3879,0.296,1.00],"c-haneul-dress":[0.3879,0.296,1.00],"c-chaeri-dress":[0.3879,0.296,1.00]},
+    "p-sora":{"c-manager":[0.4239,0.280,1.10],"c-popcorn":[0.4076,0.296,1.10],"c-redcarpet":[0.4321,0.296,1.10],"c-starry":[0.4158,0.296,1.10],"c-sora-dress":[0.4076,0.296,1.00],"c-haneul-dress":[0.4076,0.296,1.00],"c-chaeri-dress":[0.4076,0.296,1.00]},
+    "p-haneul":{"c-manager":[0.4011,0.280,1.10],"c-popcorn":[0.3932,0.296,1.10],"c-redcarpet":[0.4089,0.280,1.10],"c-starry":[0.3932,0.288,1.04],"c-sora-dress":[0.3932,0.288,1.00],"c-haneul-dress":[0.3932,0.288,1.00],"c-chaeri-dress":[0.3932,0.288,1.00]},
+    "p-chaeri":{"c-manager":[0.4301,0.280,1.10],"c-popcorn":[0.4217,0.296,1.00],"c-redcarpet":[0.4217,0.288,1.08],"c-starry":[0.4217,0.296,1.00],"c-sora-dress":[0.4217,0.296,1.00],"c-haneul-dress":[0.4217,0.296,1.00],"c-chaeri-dress":[0.4217,0.296,1.00]}
+  },
   headWFrac:0.166,       /* 머리장식 폭 / 인형 키 */
   shoeWFrac:0.132,       /* 구두 한 켤레 폭 / 인형 키 */
   eyeWFrac:0.215,        /* 3D 안경 폭 */
   /* 눈 높이 — 인형마다 눈 위치가 달라 각각 맞춘다 (3D 안경 렌즈가 눈을 덮도록) */
-  eyeYFrac:{"p-yuna":0.159,"p-sora":0.184,"p-haneul":0.201,"p-chaeri":0.214}
+  eyeYFrac:{"p-yuna":0.171,"p-sora":0.194,"p-haneul":0.179,"p-chaeri":0.205}
 };
 
 const BUBBLES = [
@@ -1597,9 +1605,10 @@ function boxOf(it){
       let h, topY;
       const slot = p.slot || "body";
       if(slot === "body"){
-        h = (FIT.bodyFrac[host.pid] || 0.39) * hb.h * sc;
-        w = h * p.ar;
-        topY = hb.cy - hb.h/2 + FIT.dressTopFrac * hb.h;
+        const fit = (FIT.bodyFit[host.pid] || {})[it.pid];
+        h = (fit ? fit[0] : (FIT.bodyFrac[host.pid] || 0.39)) * hb.h * sc;
+        w = h * p.ar * (fit ? fit[2] : 1);
+        topY = hb.cy - hb.h/2 + (fit ? fit[1] : FIT.dressTopFrac) * hb.h;
         cy = topY + h/2;
       }else if(slot === "head"){
         w = FIT.headWFrac * hb.h * sc;
